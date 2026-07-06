@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You, Always</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Ambient starfield / floating hearts backdrop -->
+  <div class="sky" id="sky"></div>
+
+  <!-- Background music. Put your own song file next to this page and rename it "song.mp3",
+       or change the src below to match your file's name. -->
+  <audio id="bgMusic" loop>
+    <source src="Esremborak - Mahal Magmahal (Lyrics).mp3" type="audio/mpeg">
+  </audio>
+
+  <button class="music-toggle" id="musicToggle" title="Play our song" aria-label="Play or pause music">
+    <span class="note">♪</span>
+  </button>
+
+  <!-- ================= SCREEN 1 : THE LOCK ================= -->
+  <section class="screen gate" id="gate">
+    <div class="gate-card">
+      <div class="lock-heart">
+        <span class="lock-glyph"></span>
+      </div>
+      <p class="eyebrow">a little door, just for us</p>
+      <h1 class="title">Do you remember the date?</h1>
+      <p class="subtitle">Enter the day our story began.</p>
+
+      <form id="gateForm" class="date-form" autocomplete="off">
+        <div class="date-inputs">
+          <input type="number" id="dd" placeholder="DD" min="1" max="31" inputmode="numeric" required>
+          <span class="sep">/</span>
+          <input type="number" id="mm" placeholder="MM" min="1" max="12" inputmode="numeric" required>
+          <span class="sep">/</span>
+          <input type="number" id="yyyy" placeholder="YYYY" min="1900" max="2100" inputmode="numeric" required>
+        </div>
+        <button type="submit" class="btn primary-btn">Unlock our story</button>
+      </form>
+
+      <p class="hint" id="gateMessage">&nbsp;</p>
+    </div>
+  </section>
+
+  <!-- ================= SCREEN 2 : OUR WORLD ================= -->
+  <section class="screen main-screen" id="mainScreen">
+
+    <header class="hero">
+      <p class="eyebrow">happy anniversary</p>
+      <h1 class="title big">Every year, more you.</h1>
+      <p class="subtitle">Pick a door below — each one is a little piece of us.</p>
+    </header>
+
+    <nav class="tabs" id="tabs">
+      <button class="tab-btn active" data-target="photos">
+        <span class="tab-icon">📷</span><span>Photos</span>
+      </button>
+      <button class="tab-btn" data-target="letter">
+        <span class="tab-icon">💌</span><span>Love Letter</span>
+      </button>
+      <button class="tab-btn" data-target="favorites">
+        <span class="tab-icon">✨</span><span>Our Favorites</span>
+      </button>
+    </nav>
+
+    <main class="panels">
+
+      <!-- PHOTOS -->
+      <section class="panel active" id="photos">
+        <h2 class="panel-title">Moments we kept</h2>
+        <div class="gallery" id="gallery"></div>
+      </section>
+
+      <!-- LOVE LETTER -->
+      <section class="panel" id="letter">
+        <h2 class="panel-title">A letter, for you</h2>
+        <div class="letter-paper">
+          <p class="letter-greeting">My love,</p>
+          <p id="letterBody" class="letter-body">
+            Hi love, Happy anniversarry salamat kasi anjan ka padin kahit minsan mahirap na ako intindihin,
+            sa tuwing nag aaway tayo haha lagi nalang nag away normal days na natin yun eh haha ano yun 
+            para kyut? haha basta iloveyou sana matupad natin mga pangarap natin, wag pamonggomonggoloyd
+            sa highway lagi ko pinapaalala sayo haha basta iloveyou mwah mwah chupchup.....
+          </p>
+          <p class="letter-signoff">Forever yours,<br>Justine</p>
+        </div>
+      </section>
+
+      <!-- FAVORITES -->
+      <section class="panel" id="favorites">
+        <h2 class="panel-title">Little things about us</h2>
+       <div class="fav-grid" id="favGrid"></div>
+      </section>
+
+    </main>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
